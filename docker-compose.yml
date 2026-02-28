@@ -1,0 +1,18 @@
+name: myaac
+services:
+  web:
+    build: .
+    container_name: myaac-web
+    ports:
+      - "80:80"
+    volumes:
+      - .:/var/www/html
+      - ../canary:/srv/canary
+    networks:
+      - canary-network
+    restart: unless-stopped
+
+networks:
+  canary-network:
+    name: otbr_canary-net
+    external: true
